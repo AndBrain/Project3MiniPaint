@@ -260,7 +260,7 @@ public class Controller {
 			 * Flicker the selectedNode
 			 * Flicker duration is 1 second and repeats indefinitely until turned off
 			 */
-            // Todo flicker
+
             // what if animate is already playing? stop the animation
             if(animationFader != null && animationFader.getStatus().equals(Animation.Status.RUNNING)){
                 animationFader.jumpTo(Duration.ZERO);
@@ -278,7 +278,7 @@ public class Controller {
 			 * Initialize the currentTransition to the selectedNode
 			 * Animation duration is 1 second
 			 */
-            currentTransition = new TranslateTransition(Duration.seconds(1),selectedNode);
+            currentTransition = new TranslateTransition(Duration.seconds(1), selectedNode);
 			//No need to set the fromX or FromY as it will be the current node's X and Y by default
 		}
 	}
@@ -291,10 +291,12 @@ public class Controller {
 	void globalKeyEvents(KeyEvent e) {
         //ESCAPE: Deselect shape or draw mode by returning to selectMode
         if (e.getCode().equals(KeyCode.ESCAPE)) {
+            // Reset and stop translation animations
             if (shapeTransitions.getStatus() == Animation.Status.RUNNING) {
                 shapeTransitions.jumpTo(Duration.ZERO);
                 shapeTransitions.stop();
             }
+            // Reset and stop flickering animations
             if(animationFader != null && animationFader.getStatus().equals(Animation.Status.RUNNING)){
                 animationFader.jumpTo(Duration.ZERO);
                 animationFader.stop();
@@ -319,6 +321,7 @@ public class Controller {
         }
 		//DELETE or BACK_SPACE: Delete shape
 		else if (e.getCode().equals((KeyCode.DELETE))||e.getCode().equals(KeyCode.BACK_SPACE)) {
+            // Remove shapes translation animations
             for(int transitionIndex = 0; transitionIndex < shapeTransitions.getChildren().size(); transitionIndex++){
                 if(shapeTransitions.getChildren().get(transitionIndex) instanceof TranslateTransition translation){
                     if(translation.getNode().equals(selectedNode)){
@@ -334,7 +337,6 @@ public class Controller {
         else if (e.getText().equals(" ")) {
             shapeTransitions.playFromStart();
         }
-
 	}
 
 	/**

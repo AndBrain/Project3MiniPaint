@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 /**
- * Name:  
+ * Name:  Alex, Andrew, and Caitlyn
  * Username: 
  */
 public class App extends Application {
