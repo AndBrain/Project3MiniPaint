@@ -481,7 +481,7 @@ public class Controller {
 	 */
 	void doneDrawing(MouseEvent e) {
 		//If it is select or animate mode, we want to allow selecting shapes
-		if (!(mode.equals("select") || mode.equals("animate"))) {
+		if (mode != null && !(mode.equals("select") || mode.equals("animate"))) {
 			drawing = false;
 			//Back to select mode
 			selectMode();
@@ -542,7 +542,7 @@ public class Controller {
 	@FXML
 	void animateShape(MouseEvent e) {
 		//Avoid animating menu borders
-		if (mode.equals("animate") && !menuBorders.contains(selectedNode)) {
+		if (mode != null && mode.equals("animate") && !menuBorders.contains(selectedNode)) {
 			/*
 			 * If animate mode is set, we know the currentTransition
 			 * is ready to be finalized to where we are clicking now
