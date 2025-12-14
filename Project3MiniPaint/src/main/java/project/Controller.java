@@ -1,6 +1,5 @@
 package project;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import javafx.animation.Animation;
@@ -361,7 +360,6 @@ public class Controller {
 		//select and animate mode do not allow drawing a shape
 		if (!(mode.equals("select") || mode.equals("animate"))) {
 			//Get mouse coordinates
-			//TODO
             double x = e.getX();
             double y = e.getY();
 
@@ -381,10 +379,9 @@ public class Controller {
             else if (mode.equals("circle")){
                 newShape = new Ellipse(x,y,20,20);
             } else if (mode.equals("rectangle")){
-               // TODO Alex's part
                 newShape = new Rectangle(x, y, 0, 0);
             } else { // Never used but IDE yells at you if not included!! :(
-                newShape = null;
+                return;
             }
 
             if(filledChk.isSelected() && !(newShape instanceof Line)){
@@ -401,9 +398,8 @@ public class Controller {
             newShape.addEventHandler(MouseEvent.MOUSE_PRESSED, e2 -> {
 				//Don't select the shape if we are drawing a new one
 				if (!drawing) {
-                    select(newShape);
-
                     if(mode != null && mode.equals("select")){ // We don't want to change variables used for manipulation of selected objects when we are not trying to select an object
+                        select(newShape);
                         // This is used to set up the offsets to meet extra credit requirements by removing jumping when moving
                         dX = 0;
                         dY = 0;
@@ -431,7 +427,6 @@ public class Controller {
 			
 			//Add Mouse Drag to move the shape
 			newShape.setOnMouseDragged(e2 -> {
-				//TODO
                 moveShape(e2);
 			});		
 			drawing = true;
@@ -439,11 +434,12 @@ public class Controller {
 
 	}
 
-	@FXML
+
 	/**
 	 * MouseDrag event to size a shape after pressing to create the shape
 	 * @param e
 	 */
+    @FXML
 	void resizeShape(MouseEvent e) {
 		//Avoid null pointer
 		if (selectedNode == null) {
@@ -451,7 +447,6 @@ public class Controller {
 		}
 
 		//Mouse coordinates
-		//TODO
         double x = e.getX();
         double y = e.getY();
 
@@ -462,7 +457,6 @@ public class Controller {
 			Shape lastShape = (Shape)pane.getChildren().get(pane.getChildren().size() - 1);
 
 			//Update the shape based on what kind of shape it is
-			//TODO
             if(lastShape instanceof Line line){
                 line.setEndX(x);
                 line.setEndY(y);
@@ -473,7 +467,6 @@ public class Controller {
                 ellipse.setRadiusX((Math.abs(ellipse.getCenterX()-x)));
                 ellipse.setRadiusY((Math.abs(ellipse.getCenterY()-y)));
             }else if(lastShape instanceof Rectangle rectangle){
-                //TODO
                 double rectX = Math.abs(rectangle.getX() - x);
                 double rectY = Math.abs(rectangle.getY() - y);
                 rectangle.setWidth(rectX);
@@ -483,12 +476,13 @@ public class Controller {
 		}
 	}
 
-	@FXML
+
 	/**
 	 * MouseReleased event when the mouse is released after creating/resizing the 
 	 * inserted shape.
 	 * Should revert to select mode automatically
 	 */
+    @FXML
 	void doneDrawing(MouseEvent e) {
 		//If it is select or animate mode, we want to allow selecting shapes
 		if (mode != null && !(mode.equals("select") || mode.equals("animate"))) {
@@ -500,23 +494,22 @@ public class Controller {
 		}
 	}
 
-	@FXML
+
 	/**
 	 * MouseDrag event added to a created shape.
 	 * When the shape is dragged, it moves with the mouse
 	 */
+    @FXML
 	void moveShape(MouseEvent e) {
 		//Don't move shapes when we are drawing a new one 
 		if (!drawing) {
 			// Check event source for shape type
 			Object source = e.getSource();
 			//Get mouse coordinates
-			//TODO
             double x = e.getX() + dX;
             double y = e.getY() + dY;
 			
 			//Move the shape based on what kind of shape it is
-			//TODO
             if(source instanceof Line line){
                 // Due to the unique nature of lines and their movement, we actually don't want them to have the offset applied to the mouse coords (so we undo that)
                 x -= dX;
@@ -552,13 +545,12 @@ public class Controller {
 	@FXML
 	void animateShape(MouseEvent e) {
 		//Avoid animating menu borders
-		if (mode != null && mode.equals("animate") && !menuBorders.contains(selectedNode)) {
+		if (currentTransition != null && mode.equals("animate") && !menuBorders.contains(selectedNode)) {
 			/*
 			 * If animate mode is set, we know the currentTransition
 			 * is ready to be finalized to where we are clicking now
 			 */
 			//Finalize the currentTransition depending on the shape
-			//TODO
             double x = e.getX() + dX;
             double y = e.getY() + dY;
 
@@ -575,17 +567,15 @@ public class Controller {
             } else if (selectedNode instanceof Ellipse ellipse){
                 currentTransition.setByX(x - ellipse.getCenterX());
                 currentTransition.setByY(y - ellipse.getCenterY());
-            }else if(selectedNode instanceof Rectangle rectangle){ //TODO Alex
+            }else if(selectedNode instanceof Rectangle rectangle){
                 currentTransition.setByX(x - rectangle.getX()); // move horizontally
                 currentTransition.setByY(y - rectangle.getY());  // move vertically
             }
 
             //Add the animation to shapeTransitions
-            //TODO
             shapeTransitions.getChildren().add(currentTransition);
 
 			//Finish flickering since the animation is set
-			//TODO Alex
             // stop fade animation
             animationFader.jumpTo(Duration.ZERO);
             animationFader.stop();
