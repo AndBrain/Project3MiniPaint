@@ -242,6 +242,16 @@ public class Controller {
 	 */
 	@FXML
 	void selectMode() {
+        /*
+        * If you animate a shape and get it to flicker, and then hit the select menu button,
+        * you essentially skip the part of the animation logic which stops the flicker animation,
+        * this check has been added to stop a shape from flickering in such a scenario
+        * */
+        if(animationFader != null && animationFader.getStatus().equals(Animation.Status.RUNNING)){
+            animationFader.jumpTo(Duration.ZERO);
+            animationFader.stop();
+        }
+
 		mode = "select";
 		pane.setCursor(null); //Cursor back to normal
 		select(selectMenuBorder);
